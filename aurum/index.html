@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum, ton assistant personnel</title>
+<meta name="description" content="Aurum, l'assistant personnel pour Windows : tu choisis son nom, sa voix et ses pouvoirs. Il fonctionne avec ton propre compte Claude. Version bêta gratuite.">
+<meta name="theme-color" content="#0b0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#0b0908;--fond2:#110d09;--carte:#14100c;--trait:#2a2114;--trait2:#3b2e19;--or:#d9a94e;--or-clair:#f0d490;--texte:#efe6d6;--titre:#f6ecd9;--doux:#cbbfa8;--pale:#a99d86}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:#e9c97a}a:hover{color:#f6e2ab}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--titre)}
+.page{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--or)}
+.or{background:linear-gradient(180deg,#f0d490,#c08f3e);color:#1a1208}.or:hover{color:#1a1208;filter:brightness(1.08)}
+.vide{background:transparent;color:var(--or-clair)}
+.btn:focus-visible,.puce:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div style="background:#1c160d;border-bottom:1px solid var(--trait2);color:#e9c97a;text-align:center;padding:8px 16px;font-size:14px">Version bêta gratuite · Commande de démonstration : aucun paiement réel</div>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:20px}
+.logo{font:28px Marcellus,serif;letter-spacing:.18em;color:var(--or-clair);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}nav a{color:#d8ccb6;text-decoration:none;padding:8px 0}
+</style>
+<header class="page"><a class="logo" href="#accueil">AURUM</a>
+<nav aria-label="Sections"><a href="#fonctions">Fonctions</a><a href="#creer">Créer le mien</a><a href="#installer">Installation</a><a href="#questions">Questions</a></nav></header>
+
+<main id="site">
+<style>
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-block:32px 72px}
+.hero>div{flex:1 1 420px}
+.sur{margin:0 0 14px;color:var(--or);letter-spacing:.2em;font-size:13px}
+.hero h1{margin:0;font-size:clamp(38px,6vw,58px);line-height:1.05}
+.hero p.intro{margin:22px 0 30px;font-size:clamp(17px,2.2vw,19px);color:var(--doux);max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.scene{display:flex;justify-content:center}
+.cercle{position:relative;width:min(420px,86vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a1f10 0%,var(--fond) 70%);display:grid;place-items:center}
+.orbe{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3cf 0%,#f0d490 18%,#c08f3e 46%,#5a3d14 78%,#1a1208 100%);box-shadow:0 0 90px #d9a94e55,inset 0 0 40px #00000080;animation:respire 3.2s ease-in-out infinite alternate}
+@keyframes respire{from{transform:scale(.97)}to{transform:scale(1.03)}}
+.cercle p{position:absolute;bottom:6%;margin:0;color:#e9c97a;font-size:15px;text-align:center;padding:0 12px}
+</style>
+<section id="accueil" class="page hero">
+<div>
+<p class="sur">ASSISTANT PERSONNEL POUR WINDOWS</p>
+<h1>Ton propre assistant. Ton nom, ta voix, ton style.</h1>
+<p class="intro">Aurum t’écoute, te répond à voix haute et agit sur ton PC avec ton accord. Tu choisis son nom, sa personnalité et ses pouvoirs. Il réfléchit avec Claude, grâce à ton propre abonnement.</p>
+<div class="actions"><a href="#creer" class="btn or">Créer mon assistant</a><a href="#fonctions" class="btn vide">Ce qu’il sait faire</a></div>
+</div>
+<div class="scene"><div class="cercle"><div class="orbe"></div><p>« Hey Alfred, ouvre Spotify. »</p></div></div>
+</section>
+
+<style>
+.bande{background:var(--fond2);border-block:1px solid var(--trait)}
+.bande .page,.bloc{padding-block:64px}
+h2{margin:0 0 10px;font-size:clamp(30px,4.5vw,40px);line-height:1.1}
+.chapo{margin:0 0 32px;color:var(--doux);max-width:640px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.carte{padding:22px;border:1px solid var(--trait2);border-radius:16px;background:var(--fond)}
+.carte h3{margin:0 0 6px;font:600 17px Inter,sans-serif;color:var(--or-clair)}
+.carte p{margin:0;color:var(--doux);font-size:15px}
+</style>
+<section id="fonctions" class="bande"><div class="page">
+<h2>Tout ce qu’il fait pour toi</h2>
+<p class="chapo">Un seul assistant pour parler, chercher, organiser et piloter ton ordinateur.</p>
+<div class="grille">
+<div class="carte"><h3>Parle-lui</h3><p>« Hey Alfred » et il t’écoute, même en jeu. Tu peux le couper en parlant.</p></div>
+<div class="carte"><h3>Il agit sur ton PC</h3><p>Ouvrir une appli, ranger tes fichiers, cliquer à ta place : toujours avec ton accord.</p></div>
+<div class="carte"><h3>Il se souvient</h3><p>Tes préférences, tes projets en cours, ce que tu lui as confié.</p></div>
+<div class="carte"><h3>Il résume</h3><p>Une vidéo YouTube ou un article en 5 points, en quelques secondes.</p></div>
+<div class="carte"><h3>Il s’améliore</h3><p>Evolution Center mesure sa vitesse et ses erreurs, et teste ses améliorations.</p></div>
+<div class="carte"><h3>Toujours là</h3><p>Quand Claude fait une pause, un modèle sur ton PC prend le relais (Ollama).</p></div>
+<div class="carte"><h3>Rappels et routines</h3><p>Minuteurs, rappels et tâches programmées.</p></div>
+<div class="carte"><h3>Tes données chez toi</h3><p>Discussions et mémoire restent sur ton PC.</p></div>
+</div></div></section>
+
+<style>
+.config{display:flex;flex-wrap:wrap;gap:32px}
+.choix{flex:999 1 520px;display:flex;flex-direction:column;gap:26px}
+.choix label,.choix .q{display:block;margin:0 0 10px;font-weight:600}
+.choix input{width:100%;max-width:420px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #5a4526;background:var(--carte);color:var(--titre);font:16px Inter,sans-serif}
+.puces{display:flex;flex-wrap:wrap;gap:10px}
+.puce{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #5a4526;background:var(--carte);color:#e8dcc6;font:500 15px Inter,sans-serif;cursor:pointer}
+.puce[aria-pressed=true]{background:var(--or-clair);color:#1a1208;border-color:var(--or-clair)}
+.recap{flex:1 1 300px;align-self:flex-start;padding:26px;border:1px solid var(--or);border-radius:18px;background:var(--carte)}
+.recap .nom{margin:8px 0 4px;font:400 34px Marcellus,serif;color:var(--titre);overflow-wrap:anywhere}
+.prix{margin:0;font:400 30px Marcellus,serif;color:var(--or-clair)}.prix span{font:15px Inter,sans-serif;color:var(--doux)}
+.petit{color:var(--pale);font-size:14px}
+</style>
+<section id="creer" class="page bloc">
+<h2>Crée le tien</h2>
+<p class="chapo">Tout se change ensuite dans ses réglages.</p>
+<div class="config">
+<div class="choix">
+<div><label for="nom">Son nom</label><input id="nom" value="Aurum" maxlength="30" autocomplete="off"></div>
+<div><p class="q">Sa personnalité</p><div class="puces" data-groupe="perso">
+<button class="puce" data-v="Majordome, humour sec" aria-pressed="true">Majordome, humour sec</button><button class="puce" data-v="Sobre et direct" aria-pressed="false">Sobre et direct</button></div></div>
+<div><p class="q">Son décor</p><div class="puces" data-groupe="decor">
+<button class="puce" data-v="Marbre noir et or" aria-pressed="true">Marbre noir et or</button><button class="puce" data-v="Ville de nuit" aria-pressed="false">Ville de nuit</button><button class="puce" data-v="Sombre et uni" aria-pressed="false">Sombre et uni</button></div></div>
+<div><p class="q">Ses pouvoirs</p><div class="puces" data-groupe="pouvoirs" data-multi>
+<button class="puce" data-v="Voix et « Hey… »" aria-pressed="true">Voix et « Hey… »</button><button class="puce" data-v="Contrôle du PC" aria-pressed="true">Contrôle du PC</button><button class="puce" data-v="Mémoire" aria-pressed="true">Mémoire</button><button class="puce" data-v="Mode sans Internet (Ollama)" aria-pressed="false">Mode sans Internet (Ollama)</button><button class="puce" data-v="Evolution Center" aria-pressed="true">Evolution Center</button></div></div>
+</div>
+<aside class="recap" aria-live="polite">
+<p class="sur" style="margin:0">TON ASSISTANT</p>
+<p class="nom" id="recap-nom">Aurum</p>
+<p id="recap-choix" style="margin:0 0 16px;color:var(--doux);font-size:15px"></p>
+<p class="prix">0 € <span>pendant la bêta</span></p>
+<p class="petit" style="margin:6px 0 20px">Avec ton abonnement Claude (Pro ou Max) ou ta clé d’API, pris chez Anthropic.</p>
+<button class="btn or" id="commander" style="width:100%">Commander</button>
+</aside>
+</div>
+</section>
+
+<section id="installer" class="bande"><div class="page">
+<h2>Installation en 4 étapes</h2>
+<p class="chapo">Il te faut Windows 10 ou 11, Chrome ou Edge, et un compte Claude. Python, Claude Code et le modèle vocal s’installent tout seuls, après ton accord.</p>
+<div class="grille">
+<div class="carte" style="border-width:2px 0 0;border-color:var(--or);border-radius:0 0 14px 14px"><h3>1. Télécharge</h3><p>Un dossier de 3 Mo, à décompresser.</p></div>
+<div class="carte" style="border-width:2px 0 0;border-color:var(--or);border-radius:0 0 14px 14px"><h3>2. Installe</h3><p>Double-clique sur Installer.cmd et réponds aux questions.</p></div>
+<div class="carte" style="border-width:2px 0 0;border-color:var(--or);border-radius:0 0 14px 14px"><h3>3. Connecte Claude</h3><p>Connecte-toi avec ton abonnement Claude, sur la page officielle d’Anthropic.</p></div>
+<div class="carte" style="border-width:2px 0 0;border-color:var(--or);border-radius:0 0 14px 14px"><h3>4. Personnalise</h3><p>Nom, voix, décor et pouvoirs : il est prêt.</p></div>
+</div>
+<p style="margin:28px 0 0"><a class="btn vide" href="Aurum-beta.zip" download>Télécharger la bêta (Windows, 3 Mo)</a></p>
+</div></section>
+
+<style>
+.faq{max-width:860px}.faq details{border-bottom:1px solid var(--trait);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--or-clair);min-height:28px}.faq p{margin:8px 0 0;color:var(--doux)}
+</style>
+<section id="questions" class="page bloc faq">
+<h2 style="margin-bottom:20px">Questions</h2>
+<details open><summary>Faut-il un abonnement Claude ?</summary><p>Oui : ton propre abonnement Claude (Pro ou Max), ou une clé d’API, pris directement chez Anthropic. Aurum ne vend pas Claude et ne voit jamais tes identifiants : tu te connectes sur la page d’Anthropic.</p></details>
+<details><summary>Combien ça coûte ?</summary><p>Rien pendant la bêta. Le prix de la version finale sera annoncé plus tard.</p></details>
+<details><summary>Peut-il faire n’importe quoi sur mon PC ?</summary><p>Non. Il demande ton accord avant les actions sensibles (supprimer, envoyer, payer, installer…), et tu peux lui retirer le contrôle du PC à tout moment.</p></details>
+<details><summary>Sur quels appareils ?</summary><p>L’assistant s’installe sur un PC Windows 10 ou 11, avec Chrome ou Edge. Un micro est conseillé pour lui parler. Ce site se consulte aussi sur téléphone.</p></details>
+<details><summary>Où vont mes données ?</summary><p>Tes discussions et sa mémoire restent sur ton PC. Pour répondre, tes messages sont envoyés à Anthropic avec ton compte, comme avec Claude Code.</p></details>
+<details><summary>Comment le désinstaller ?</summary><p>Double-clique sur Desinstaller.cmd : il te demande si tu veux aussi effacer tes données.</p></details>
+</section>
+</main>
+
+<style>
+.etape{max-width:640px;margin:0 auto;padding:48px 20px 96px}
+.ligne{display:flex;justify-content:space-between;gap:12px}
+.cadre{padding:24px;border:1px solid var(--trait2);border-radius:16px;background:var(--carte);display:flex;flex-direction:column;gap:10px}
+.demo{margin:22px 0;padding:18px;border:1px dashed var(--or);border-radius:14px;color:#e9c97a;font-size:15px}
+</style>
+<section id="commande" class="etape" hidden aria-labelledby="t-commande">
+<p class="sur">COMMANDE · DÉMONSTRATION</p>
+<h1 id="t-commande" style="margin:0 0 24px;font-size:clamp(32px,6vw,42px)">Ta commande</h1>
+<div class="cadre">
+<div class="ligne"><span>Assistant « <span class="nom-choisi">Aurum</span> », licence bêta</span><span>0,00 €</span></div>
+<div class="petit" id="commande-choix"></div>
+<div class="ligne" style="border-top:1px solid var(--trait2);padding-top:12px;font-weight:600"><span>Total</span><span>0,00 €</span></div>
+</div>
+<div class="demo">Paiement de démonstration : aucune carte n’est demandée et rien n’est débité. Le vrai paiement sécurisé arrivera avec la version finale.</div>
+<div class="actions"><button class="btn or" id="valider">Valider la commande (démo)</button><button class="btn vide" data-retour>Retour</button></div>
+</section>
+
+<section id="merci" class="etape" hidden style="text-align:center" aria-labelledby="t-merci">
+<div class="orbe" style="width:120px;margin:0 auto 26px"></div>
+<h1 id="t-merci" style="margin:0 0 12px;font-size:clamp(32px,6vw,42px)"><span class="nom-choisi">Aurum</span> t’attend</h1>
+<p style="margin:0 0 30px;color:var(--doux)">Commande de démonstration validée. Télécharge l’installateur sur ton PC Windows, décompresse-le, puis double-clique sur Installer.cmd. Au premier lancement, donne-lui le nom « <span class="nom-choisi">Aurum</span> » et tes choix.</p>
+<a class="btn or" href="Aurum-beta.zip" download>Télécharger Aurum bêta (Windows, 3 Mo)</a>
+<p class="petit" style="margin:14px 0 34px">Sur un téléphone, ouvre plutôt ce site sur ton PC pour l’installer.</p>
+<button class="btn vide" data-retour>Revenir au site</button>
+</section>
+
+<footer style="border-top:1px solid var(--trait);padding:28px 20px;text-align:center;color:#8f846f;font-size:14px">Aurum, version bêta · Fonctionne avec Claude Code d’Anthropic, avec ton propre compte · Aurum n’est ni édité ni soutenu par Anthropic.</footer>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const nom = () => $('#nom').value.trim() || 'Aurum';
+  const choisis = () => $$('.puce[aria-pressed=true]').map((b) => b.dataset.v).join(' · ');
+  function majRecap() {
+    $('#recap-nom').textContent = nom();
+    $('#recap-choix').textContent = choisis();
+    $$('.nom-choisi').forEach((x) => { x.textContent = nom(); });
+    $('#commande-choix').textContent = choisis();
+  }
+  $$('.puces').forEach((g) => g.addEventListener('click', (e) => {
+    const b = e.target.closest('.puce');
+    if (!b) return;
+    if (g.hasAttribute('data-multi')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    else g.querySelectorAll('.puce').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    majRecap();
+  }));
+  $('#nom').addEventListener('input', majRecap);
+  function montrer(id) {
+    $('#site').hidden = id !== 'site';
+    $('#commande').hidden = id !== 'commande';
+    $('#merci').hidden = id !== 'merci';
+    window.scrollTo(0, 0);
+    const t = { commande: '#t-commande', merci: '#t-merci' }[id];
+    if (t) { $(t).setAttribute('tabindex', '-1'); $(t).focus(); }
+  }
+  $('#commander').addEventListener('click', () => montrer('commande'));
+  $('#valider').addEventListener('click', () => montrer('merci'));
+  $$('[data-retour]').forEach((b) => b.addEventListener('click', () => montrer('site')));
+  $$('header a').forEach((a) => a.addEventListener('click', () => { if ($('#site').hidden) montrer('site'); }));
+  majRecap();
+}
+</script>
+</body>
+</html>

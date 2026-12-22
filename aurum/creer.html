@@ -189,7 +189,7 @@
 <section id="merci" hidden aria-labelledby="t-merci" class="merci">
   <div class="place-orbe merci-orbe" id="place-merci"></div>
   <h1 id="t-merci" tabindex="-1"><span class="nom-choisi">Aurum</span> est prêt.</h1>
-  <p class="doux" style="margin:14px auto 28px;max-width:560px">Ton assistant est réglé selon tes choix. Télécharge-le sur ton PC Windows, décompresse-le, puis double-clique sur Installer.cmd. Au premier lancement, connecte ton compte Claude.</p>
+  <p class="doux" style="margin:14px auto 28px;max-width:560px">Ton assistant est réglé selon tes choix. Télécharge son installateur sur ton PC Windows, double-clique dessus, puis clique sur « Installer ». Au premier lancement, connecte ton compte Claude.</p>
   <div class="actions" style="justify-content:center"><button class="btn btn-or" id="telecharger">Télécharger <span class="nom-choisi">Aurum</span> · Windows <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button><a class="btn btn-ligne" href="installer.html">Guide d’installation</a></div>
   <p class="petit" id="etat-zip" style="margin-top:14px">Sur téléphone ? Ouvre plutôt cette page sur ton PC pour l’installer.</p>
 </section>
@@ -203,7 +203,6 @@
   </div>
 </footer>
 <script src="commun.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="orbe.js"></script>
 <script>
 {
@@ -308,21 +307,19 @@ $('#telecharger').addEventListener('click', async () => {
   const b = $('#telecharger'), etat = $('#etat-zip'), c = choix();
   b.disabled = true; etat.textContent = 'Préparation de ton assistant…';
   try {
-    const zip = await JSZip.loadAsync(await (await fetch('Aurum-beta.zip')).arrayBuffer());
-    zip.file('Aurum/preconfig.json', JSON.stringify({ version: 1, cree: new Date().toISOString(), reglages: c }, null, 2));
-    const pouvoirs = Object.entries({ controle_pc: 'Contrôle du PC', memoire: 'Mémoire', reveil: 'Réveil à la voix', lire: 'Réponses à voix haute', progres: 'Evolution Center', ia_locale: 'Mode sans abonnement' }).filter(([k]) => c[k]).map(([, v]) => v);
-    zip.file('Aurum/Mes choix.txt', [`Ton assistant : ${c.nom_assistant}`, c.prenom ? `Il t'appelle : ${c.prenom}` : '', `Pour le réveiller : « Hey ${c.mot_appel} »`,
-      `Personnalité : ${c.personnalite === 'libre' ? c.personnalite_texte : LIBELLES[c.personnalite]}`, `Voix : ${texte('voix')[0]}`, `Décor : ${texte('fond')[0]}`,
-      `Pouvoirs : ${pouvoirs.join(', ') || 'aucun'}`, '', 'Ces choix sont appliqués au premier lancement. Tout se change ensuite dans ses réglages.'].filter((x) => x !== '').join('\r\n'));
-    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+    const exe = await (await fetch('Aurum-Installation.exe')).arrayBuffer();
+    // Tes choix voyagent à la fin de l'installateur : il les lit et les applique au premier lancement.
+    const octets = new TextEncoder().encode(JSON.stringify({ version: 1, cree: new Date().toISOString(), reglages: c }));
+    let bin = ''; octets.forEach((x) => { bin += String.fromCharCode(x); });
+    const blob = new Blob([exe, 'AURUMCFG1:' + btoa(bin) + ':FIN'], { type: 'application/octet-stream' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `Aurum-${c.nom_assistant.normalize('NFD').replace(/[^A-Za-z0-9 _-]/g, '').trim().replace(/\s+/g, '-') || 'assistant'}.zip`;
+    a.download = `Installer-${c.nom_assistant.normalize('NFD').replace(/[^A-Za-z0-9 _-]/g, '').trim().replace(/\s+/g, '-') || 'Aurum'}.exe`;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    etat.textContent = `Téléchargé : ${a.download}. Décompresse-le, puis double-clique sur Installer.cmd.`;
+    etat.textContent = `Téléchargé : ${a.download}. Double-clique dessus, puis clique sur « Installer ».`;
   } catch (e) {
-    etat.innerHTML = 'Impossible de préparer ton assistant ici. <a href="Aurum-beta.zip" download>Télécharge la version standard</a> : tu feras tes choix au premier lancement.';
+    etat.innerHTML = 'Impossible de préparer ton assistant ici. <a href="Aurum-Installation.exe" download>Télécharge la version standard</a> : tu feras tes choix au premier lancement.';
   } finally { b.disabled = false; }
 });
 

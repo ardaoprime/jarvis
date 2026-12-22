@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions · Aurum</title>
+<meta name="description" content="Questions fréquentes sur Aurum.">
+<meta name="theme-color" content="#090807">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--trait)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 2px;font-weight:600;font-size:17px;color:var(--titre)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--or);font:400 26px/1 Inter;transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--doux);max-width:700px}</style>
+</head>
+<body>
+<div class="bandeau">Version bêta gratuite · Commande de démonstration : aucun paiement réel</div>
+<header class="entete">
+  <div class="page">
+    <a class="logo" href="index.html" aria-label="Aurum, accueil"><i></i>AURUM</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Pages">
+      <a href="fonctions.html">Fonctions</a>
+      <a href="creer.html">Créer le mien</a>
+      <a href="installer.html">Installation</a>
+      <a href="questions.html">Questions</a>
+      <a class="btn btn-or" href="creer.html">Essayer gratuitement</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="page"><div class="tete-page"><p class="sur">Questions</p><h1>Bon à <span class="or-texte">savoir.</span></h1></div><div class="faq"><details name="faq" open><summary>Faut-il un abonnement Claude ?</summary><p>Oui : ton propre abonnement Claude (Pro ou Max), ou une clé d’API, pris directement chez Anthropic. Tu te connectes toi-même sur la page officielle d’Anthropic : Aurum ne voit jamais tes identifiants et ne revend pas Claude.</p></details><details name="faq"><summary>Combien ça coûte ?</summary><p>Rien pendant la bêta. La commande sur ce site est une démonstration : aucune carte n’est demandée. Le prix de la version finale sera annoncé plus tard.</p></details><details name="faq"><summary>Peut-il faire n’importe quoi sur mon PC ?</summary><p>Non. Il demande ton accord avant d’envoyer, de publier, de payer, de supprimer, d’installer ou de lancer une commande. Il ne touche ni aux jeux, ni aux banques, ni aux mots de passe, ni aux paramètres de sécurité de Windows. Tu peux lui retirer le contrôle du PC à tout moment.</p></details><details name="faq"><summary>Puis-je lui donner ma propre personnalité ?</summary><p>Oui. Choisis « La mienne » et décris-la en quelques phrases : un coach motivant, un ami décontracté, un professeur patient… Les règles d’accord et d’honnêteté restent toujours prioritaires.</p></details><details name="faq"><summary>Quels noms pour l’appeler à la voix ?</summary><p>Le nom affiché est libre. Pour le réveil à la voix, choisis un mot que le modèle vocal reconnaît bien : Jarvis, Alfred, Victor, Oscar, Hugo ou Max.</p></details><details name="faq"><summary>Où vont mes données ?</summary><p>Tes discussions, ta mémoire et tes réglages restent sur ton PC. Pour répondre, tes messages passent par Anthropic avec ton compte, comme avec Claude Code.</p></details><details name="faq"><summary>Ça marche sans Internet ?</summary><p>En partie : s’il est installé, un modèle local (Ollama) répond quand Claude n’est pas disponible, avec des outils de lecture seulement.</p></details><details name="faq"><summary>Sur quels appareils ?</summary><p>L’assistant s’installe sur un PC Windows 10 ou 11. Ce site se consulte aussi sur téléphone, mais l’installation se fait sur le PC.</p></details><details name="faq"><summary>Comment le désinstaller ?</summary><p>Double-clique sur Desinstaller.cmd, dans le dossier téléchargé. Il te demande si tu veux aussi effacer tes données.</p></details></div></div>
+</main>
+<footer class="pied">
+  <div class="page">
+    <div><span class="logo" style="font-size:17px"><i></i>AURUM</span><p style="margin:10px 0 0;max-width:420px">Version bêta. Fonctionne avec Claude Code d’Anthropic et ton propre compte Claude. Aurum n’est ni édité ni soutenu par Anthropic.</p></div>
+    <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+  </div>
+</footer>
+<script src="commun.js"></script>
+<script>document.querySelectorAll('.faq details').forEach((d)=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach((x)=>{if(x!==d)x.open=false;});}));</script>
+</body>
+</html>

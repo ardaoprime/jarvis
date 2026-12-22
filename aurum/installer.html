@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installation · Aurum</title>
+<meta name="description" content="Installer Aurum sur Windows en quelques minutes.">
+<meta name="theme-color" content="#090807">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.installer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+.etapes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.etape{display:flex;gap:20px;padding:22px;border-radius:18px;background:var(--verre);border:1px solid var(--trait)}
+.etape .num{font:400 38px/1 Marcellus,serif;background:linear-gradient(180deg,#f2d995,#8a6224);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none;width:54px}
+.etape h3{margin:2px 0 6px;font:600 17px Inter,sans-serif;color:var(--titre)}.etape p{margin:0;color:var(--doux);font-size:14.5px}
+.cote{position:sticky;top:96px;display:grid;gap:16px}
+.cote ul{margin:10px 0 0;padding-left:18px;color:var(--doux);font-size:14.5px}.cote li{margin:4px 0}
+.cote .btn{width:100%}
+@media (max-width:860px){.installer{grid-template-columns:1fr}.cote{position:static}.etape{padding:18px;gap:14px}.etape .num{font-size:30px;width:40px}}</style>
+</head>
+<body>
+<div class="bandeau">Version bêta gratuite · Commande de démonstration : aucun paiement réel</div>
+<header class="entete">
+  <div class="page">
+    <a class="logo" href="index.html" aria-label="Aurum, accueil"><i></i>AURUM</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Pages">
+      <a href="fonctions.html">Fonctions</a>
+      <a href="creer.html">Créer le mien</a>
+      <a href="installer.html">Installation</a>
+      <a href="questions.html">Questions</a>
+      <a class="btn btn-or" href="creer.html">Essayer gratuitement</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="page">
+<div class="tete-page"><p class="sur">Installation</p><h1>Prêt en<br><span class="or-texte">quelques minutes.</span></h1><p class="chapo">Tout s’installe tout seul, avec ton accord à chaque étape importante.</p></div>
+<div class="installer">
+  <ol class="etapes"><li class="etape apparait"><span class="num">01</span><div><h3>Crée le tien</h3><p>Choisis son nom, sa voix, sa personnalité et ses pouvoirs sur la page « Créer le mien ». Tu télécharges un dossier déjà réglé (3 Mo).</p></div></li><li class="etape apparait"><span class="num">02</span><div><h3>Décompresse</h3><p>Clic droit sur le fichier téléchargé, « Extraire tout ». Ne le lance pas depuis le zip.</p></div></li><li class="etape apparait"><span class="num">03</span><div><h3>Installe</h3><p>Double-clique sur Installer.cmd. Il te demande ton accord avant d’installer Python et Claude Code s’ils manquent, puis prépare la voix (quelques minutes).</p></div></li><li class="etape apparait"><span class="num">04</span><div><h3>Connecte Claude</h3><p>Au premier lancement, une fenêtre s’ouvre : tape /login et connecte-toi avec ton abonnement Claude, sur la page officielle d’Anthropic. Ou colle ta clé d’API.</p></div></li><li class="etape apparait"><span class="num">05</span><div><h3>Parle-lui</h3><p>Vérifie tes choix, puis dis « Hey… ». Une icône apparaît près de l’horloge, et il démarre avec Windows si tu le veux.</p></div></li></ol>
+  <aside class="cote">
+    <div class="carte"><h3>Il te faut</h3><ul><li>Un PC Windows 10 ou 11</li><li>Chrome ou Edge</li><li>Un compte Claude : abonnement Pro ou Max, ou une clé d’API</li><li>Un micro, pour lui parler</li><li>Environ 1 Go d’espace libre</li></ul></div>
+    <div class="carte"><h3>Le tien, déjà réglé</h3><p>Nom, voix, personnalité et pouvoirs inclus dans le téléchargement.</p><div class="actions" style="margin-top:16px"><a class="btn btn-or" href="creer.html">Créer le mien <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div></div>
+    <div class="carte"><h3>Version standard</h3><p>Tu feras tes choix au premier lancement.</p><div class="actions" style="margin-top:16px"><a class="btn btn-ligne" href="Aurum-beta.zip" download>Télécharger · 3 Mo</a></div></div>
+    <p class="petit" style="margin:0">Pour le désinstaller : Desinstaller.cmd, dans le même dossier. Il te demande si tu veux aussi effacer tes données.</p>
+  </aside>
+</div></div>
+</main>
+<footer class="pied">
+  <div class="page">
+    <div><span class="logo" style="font-size:17px"><i></i>AURUM</span><p style="margin:10px 0 0;max-width:420px">Version bêta. Fonctionne avec Claude Code d’Anthropic et ton propre compte Claude. Aurum n’est ni édité ni soutenu par Anthropic.</p></div>
+    <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+  </div>
+</footer>
+<script src="commun.js"></script>
+
+</body>
+</html>

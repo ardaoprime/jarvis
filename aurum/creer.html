@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crée le tien · Aurum</title>
+<meta name="description" content="Crée ton assistant Aurum : nom, voix, personnalité, pouvoirs. Téléchargé déjà réglé.">
+<meta name="theme-color" content="#090807">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tete-page.petite{padding:clamp(36px,6vh,64px) 0 clamp(22px,4vh,36px)}
+.tete-page.petite h1{font-size:clamp(36px,5vw,58px)}
+.atelier{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:28px;align-items:start}
+.etapes-form{padding:clamp(20px,3vw,32px);border-radius:22px;background:var(--verre);border:1px solid var(--trait);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.points{display:flex;gap:8px;margin-bottom:26px}
+.points button{flex:1;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--pale);font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.points button::before{content:"";height:3px;border-radius:3px;background:rgba(217,169,78,.18);transition:background .4s}
+.points button[aria-current=step]{color:var(--or-clair)}
+.points button.fait::before,.points button[aria-current=step]::before{background:linear-gradient(90deg,#f2d995,#c99a45)}
+.pas{display:none;animation:entre .45s cubic-bezier(.2,.8,.2,1)}
+.pas.active{display:block}
+@keyframes entre{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.pas h2{font-size:30px;margin-bottom:18px}
+.pas label,.libelle{display:block;margin:20px 0 10px;font-weight:600;color:var(--titre);font-size:14.5px}
+.pas label:first-of-type{margin-top:0}
+.champ{width:100%;max-width:460px;min-height:56px;padding:0 18px;border-radius:14px;border:1px solid var(--trait2);background:rgba(8,7,5,.7);color:var(--titre);font:22px Marcellus,serif;letter-spacing:.03em}
+.petit-champ{font:16px Inter,sans-serif;min-height:50px}
+.zone{max-width:none;min-height:110px;padding:14px 16px;font:15px/1.5 Inter,sans-serif;resize:vertical}
+.champ:focus{border-color:var(--or);outline:none;box-shadow:0 0 0 4px rgba(217,169,78,.15)}
+.suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mini{border:1px solid var(--trait);background:rgba(8,7,5,.55);color:var(--doux);border-radius:999px;padding:7px 15px;font:500 13.5px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.mini:hover{color:var(--or-clair);border-color:var(--trait2)}
+.options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.options.mots{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.option{position:relative;text-align:left;padding:15px 16px 15px 46px;border-radius:14px;border:1px solid var(--trait);background:rgba(8,7,5,.55);color:var(--texte);font:500 15px Inter,sans-serif;cursor:pointer;transition:border-color .25s,background .25s}
+.option small{display:block;margin-top:3px;color:var(--pale);font-size:12.5px;font-weight:400}
+.option::before{content:"";position:absolute;left:17px;top:18px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--or-sombre);transition:all .25s}
+.option[data-multi]::before{border-radius:5px}
+.option:hover{border-color:var(--trait2)}
+.option[aria-pressed=true]{border-color:var(--or);background:linear-gradient(180deg,rgba(217,169,78,.16),rgba(217,169,78,.05))}
+.option[aria-pressed=true]::before{border-color:var(--or-clair);background:radial-gradient(circle,#f2d995 40%,transparent 45%)}
+.option[data-multi][aria-pressed=true]::before{background:linear-gradient(180deg,#f2d995,#c99a45)}
+.decors .option{padding-top:12px;padding-bottom:12px}
+.apercu{display:block;height:54px;border-radius:9px;margin-bottom:9px;border:1px solid var(--trait)}
+.apercu.marbre{background:linear-gradient(125deg,#0b0a09 30%,#2a2420 33%,#0d0b0a 36%,#100e0c 60%,#3a2e1c 62%,#0c0b0a 64%),#0c0b0a}
+.apercu.ville{background:radial-gradient(circle at 20% 80%,#e8b05a 1px,transparent 2px) 0 0/12px 9px,linear-gradient(180deg,#0a1020,#142240 60%,#0b0e18)}
+.apercu.sobre{background:linear-gradient(180deg,#141210,#0a0908)}
+.nav-pas{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.apercu-carte{position:sticky;top:96px;padding:26px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,rgba(48,34,15,.5),rgba(14,11,8,.85) 60%);border:1px solid var(--trait2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.place-orbe{height:210px}
+.nom-grand{margin:4px 0 6px;text-align:center;font:400 42px/1.1 Marcellus,serif;color:var(--titre);overflow-wrap:anywhere}
+.phrase{margin:0 0 10px;text-align:center;font:16px/1.45 Marcellus,serif;color:var(--or-clair);min-height:46px}
+.ecouter{align-self:center;border:1px solid var(--trait2);background:rgba(20,15,9,.6);color:var(--or-clair);border-radius:999px;padding:7px 16px;font:500 13px Inter,sans-serif;cursor:pointer}
+.ecouter:hover{background:rgba(60,42,16,.6)}
+.resume{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--trait);display:grid;gap:7px;font-size:14px;color:var(--doux)}
+.resume li{display:flex;gap:12px}.resume b{color:var(--pale);font-weight:500;min-width:84px;flex:none}
+.prix{display:flex;align-items:baseline;gap:10px;margin:16px 0 14px}
+.prix strong{font:400 34px Marcellus,serif;color:var(--or-clair)}
+.large{width:100%}
+#commande{max-width:600px;margin:0 auto}
+.cadre{padding:24px;border-radius:18px;background:var(--verre);border:1px solid var(--trait2);display:grid;gap:12px}
+.ligne{display:flex;justify-content:space-between;gap:16px}
+.total{border-top:1px solid var(--trait);padding-top:14px;font-weight:600;color:var(--titre)}
+.demo{display:flex;gap:12px;margin:16px 0 24px;padding:14px 16px;border-radius:14px;background:rgba(217,169,78,.08);border:1px dashed rgba(217,169,78,.5);color:var(--or-clair);font-size:14px}
+.merci{text-align:center;padding-top:20px}
+.merci h1{font-size:clamp(36px,5.4vw,60px)}
+.merci-orbe{height:min(34vh,280px)}
+@media (max-width:900px){
+  .atelier{grid-template-columns:1fr}
+  .apercu-carte{position:relative;top:0;order:-1;padding:18px}
+  .place-orbe{height:130px}
+  .nom-grand{font-size:32px}
+  .resume,.prix,#commander{display:none}
+  .points{gap:5px}.points button{font-size:10.5px;letter-spacing:.03em}
+  .pas h2{font-size:25px}
+  .nav-pas .btn{flex:1;padding:0 14px}
+}
+</style>
+</head>
+<body>
+<div class="bandeau">Version bêta gratuite · Commande de démonstration : aucun paiement réel</div>
+<header class="entete">
+  <div class="page">
+    <a class="logo" href="index.html" aria-label="Aurum, accueil"><i></i>AURUM</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Pages">
+      <a href="fonctions.html">Fonctions</a>
+      <a href="creer.html">Créer le mien</a>
+      <a href="installer.html">Installation</a>
+      <a href="questions.html">Questions</a>
+      <a class="btn btn-or" href="creer.html">Essayer gratuitement</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="page">
+<section id="config">
+  <div class="tete-page petite"><p class="sur">Créer le mien</p><h1>Ton assistant,<br><span class="or-texte">à ton image.</span></h1></div>
+  <div class="atelier">
+    <form class="etapes-form" id="formulaire" onsubmit="return false">
+      <div class="points" role="list">
+        <button type="button" role="listitem" data-aller="1">Nom</button><button type="button" role="listitem" data-aller="2">Style</button><button type="button" role="listitem" data-aller="3">Voix</button><button type="button" role="listitem" data-aller="4">Pouvoirs</button>
+      </div>
+
+      <div class="pas" data-pas="1">
+        <h2>Qui est-il ?</h2>
+        <label for="nom">Son nom</label>
+        <input class="champ" id="nom" value="Aurum" maxlength="24" autocomplete="off">
+        <div class="suggest"><button type="button" class="mini" data-nom="Alfred">Alfred</button><button type="button" class="mini" data-nom="Victor">Victor</button><button type="button" class="mini" data-nom="Oscar">Oscar</button><button type="button" class="mini" data-nom="Max">Max</button><button type="button" class="mini" data-nom="Hugo">Hugo</button></div>
+        <label for="prenom">Comment doit-il t’appeler ? <span class="petit">(facultatif)</span></label>
+        <input class="champ petit-champ" id="prenom" maxlength="40" autocomplete="given-name" placeholder="Ton prénom">
+        <p class="libelle">Pour le réveiller à la voix : « Hey… »</p>
+        <div class="options mots"><button type="button" class="option" data-groupe="mot_appel" data-v="jarvis" aria-pressed="false">Jarvis</button><button type="button" class="option" data-groupe="mot_appel" data-v="alfred" aria-pressed="true">Alfred</button><button type="button" class="option" data-groupe="mot_appel" data-v="victor" aria-pressed="false">Victor</button><button type="button" class="option" data-groupe="mot_appel" data-v="oscar" aria-pressed="false">Oscar</button><button type="button" class="option" data-groupe="mot_appel" data-v="hugo" aria-pressed="false">Hugo</button><button type="button" class="option" data-groupe="mot_appel" data-v="max" aria-pressed="false">Max</button></div>
+        <p class="petit">Ces mots sont ceux que la reconnaissance vocale comprend le mieux.</p>
+      </div>
+
+      <div class="pas" data-pas="2">
+        <h2>Sa personnalité</h2>
+        <div class="options">
+          <button type="button" class="option" data-groupe="personnalite" data-v="majordome" aria-pressed="true">Majordome<small>Élégant, une pointe d’humour sec</small></button>
+          <button type="button" class="option" data-groupe="personnalite" data-v="sobre" aria-pressed="false">Sobre<small>Précis, sans humour</small></button>
+          <button type="button" class="option" data-groupe="personnalite" data-v="libre" aria-pressed="false">La mienne<small>Décris-la toi-même</small></button>
+        </div>
+        <div id="bloc-libre" hidden>
+          <label for="perso-texte">Décris sa personnalité</label>
+          <textarea class="champ zone" id="perso-texte" maxlength="1500" rows="4" placeholder="Ex. : un coach motivant et direct, qui me pousse à finir ce que je commence."></textarea>
+          <div class="suggest">
+            <button type="button" class="mini" data-perso="Un coach motivant et direct, qui m’encourage et me pousse à finir ce que je commence.">Coach</button>
+            <button type="button" class="mini" data-perso="Un ami décontracté et drôle, qui parle simplement, comme un pote.">Ami</button>
+            <button type="button" class="mini" data-perso="Un professeur patient, qui explique pas à pas avec des exemples.">Professeur</button>
+            <button type="button" class="mini" data-perso="Un capitaine de vaisseau spatial, calme et un peu théâtral, qui m’appelle « commandant ».">Capitaine</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pas" data-pas="3">
+        <h2>Sa voix et son décor</h2>
+        <p class="libelle">Sa voix</p>
+        <div class="options voix"><button type="button" class="option" data-groupe="voix" data-v="majordome" aria-pressed="true">Rémy<small>Naturel, posé</small></button><button type="button" class="option" data-groupe="voix" data-v="henri" aria-pressed="false">Henri<small>Naturel, chaleureux</small></button><button type="button" class="option" data-groupe="voix" data-v="yves" aria-pressed="false">Yves<small>Grave et posé</small></button><button type="button" class="option" data-groupe="voix" data-v="gerard" aria-pressed="false">Gérard<small>Chaleureux, accent belge</small></button><button type="button" class="option" data-groupe="voix" data-v="antoine" aria-pressed="false">Antoine<small>Accent québécois</small></button><button type="button" class="option" data-groupe="voix" data-v="william" aria-pressed="false">William<small>Très grave, accent anglais</small></button><button type="button" class="option" data-groupe="voix" data-v="brian" aria-pressed="false">Brian<small>Accent américain</small></button></div>
+        <p class="libelle">Le décor de sa fenêtre</p>
+        <div class="options decors">
+          <button type="button" class="option" data-groupe="fond" data-v="marbre" aria-pressed="true"><i class="apercu marbre"></i>Marbre noir et or</button>
+          <button type="button" class="option" data-groupe="fond" data-v="ville" aria-pressed="false"><i class="apercu ville"></i>Ville de nuit</button>
+          <button type="button" class="option" data-groupe="fond" data-v="sobre" aria-pressed="false"><i class="apercu sobre"></i>Sombre et uni</button>
+        </div>
+      </div>
+
+      <div class="pas" data-pas="4">
+        <h2>Ses pouvoirs</h2>
+        <div class="options"><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="controle_pc" aria-pressed="true">Contrôle du PC<small>Ouvrir, cliquer, ranger… avec ton accord</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="memoire" aria-pressed="true">Mémoire<small>Se souvenir de ce que tu lui confies</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="reveil" aria-pressed="true">Réveil à la voix<small>Répondre quand tu dis « Hey… »</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="lire" aria-pressed="true">Réponses à voix haute<small>Lire ses réponses</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="progres" aria-pressed="true">Evolution Center<small>Apprendre de vos échanges</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="ia_locale" aria-pressed="true">Mode sans abonnement<small>Un modèle local prend le relais (Ollama)</small></button></div>
+        <p class="petit">Tout se change ensuite dans ses réglages.</p>
+      </div>
+
+      <div class="nav-pas">
+        <button type="button" class="btn btn-ligne" id="precedent">Retour</button>
+        <button type="button" class="btn btn-or" id="suivant"><span>Suivant</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      </div>
+    </form>
+
+    <aside class="apercu-carte" aria-live="polite">
+      <div class="place-orbe" id="place-orbe"></div>
+      <p class="sur" style="text-align:center;margin:0">Ton assistant</p>
+      <p class="nom-grand nom-choisi">Aurum</p>
+      <p class="phrase" id="phrase"></p>
+      <button type="button" class="ecouter" id="ecouter">▶ L’écouter</button>
+      <ul class="resume" id="resume"></ul>
+      <div class="prix"><strong>0 €</strong><span class="doux">pendant la bêta</span></div>
+      <button type="button" class="btn btn-or large" id="commander">Commander <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+    </aside>
+  </div>
+</section>
+
+<section id="commande" hidden aria-labelledby="t-commande">
+  <div class="tete-page petite"><p class="sur">Commande · démonstration</p><h1 id="t-commande" tabindex="-1">Ta commande</h1></div>
+  <div class="cadre">
+    <div class="ligne"><span>Assistant « <span class="nom-choisi">Aurum</span> », licence bêta</span><span>0,00 €</span></div>
+    <div class="petit" id="commande-choix"></div>
+    <div class="ligne total"><span>Total</span><span>0,00 €</span></div>
+  </div>
+  <div class="demo"><span aria-hidden="true">◆</span><span>Paiement de démonstration : aucune carte n’est demandée et rien n’est débité. Le vrai paiement arrivera avec la version finale.</span></div>
+  <div class="actions"><button class="btn btn-or" id="valider">Valider la commande (démo)</button><button class="btn btn-ligne" id="retour-config">Modifier</button></div>
+</section>
+
+<section id="merci" hidden aria-labelledby="t-merci" class="merci">
+  <div class="place-orbe merci-orbe" id="place-merci"></div>
+  <h1 id="t-merci" tabindex="-1"><span class="nom-choisi">Aurum</span> est prêt.</h1>
+  <p class="doux" style="margin:14px auto 28px;max-width:560px">Ton assistant est réglé selon tes choix. Télécharge-le sur ton PC Windows, décompresse-le, puis double-clique sur Installer.cmd. Au premier lancement, connecte ton compte Claude.</p>
+  <div class="actions" style="justify-content:center"><button class="btn btn-or" id="telecharger">Télécharger <span class="nom-choisi">Aurum</span> · Windows <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button><a class="btn btn-ligne" href="installer.html">Guide d’installation</a></div>
+  <p class="petit" id="etat-zip" style="margin-top:14px">Sur téléphone ? Ouvre plutôt cette page sur ton PC pour l’installer.</p>
+</section>
+</div>
+
+</main>
+<footer class="pied">
+  <div class="page">
+    <div><span class="logo" style="font-size:17px"><i></i>AURUM</span><p style="margin:10px 0 0;max-width:420px">Version bêta. Fonctionne avec Claude Code d’Anthropic et ton propre compte Claude. Aurum n’est ni édité ni soutenu par Anthropic.</p></div>
+    <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+  </div>
+</footer>
+<script src="commun.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="orbe.js"></script>
+<script>
+{
+document.getElementById('toile')?.style.setProperty('z-index', '15'); // l'orbe passe devant la carte d'aperçu
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const petit = () => innerWidth <= 900;
+const PHRASES = {
+  majordome: (n, p) => `Bonsoir${p ? ' ' + p : ''}. Ici ${n}. Ta playlist est lancée, tes rappels sont en place. Personne n’a été blessé.`,
+  sobre: (n, p) => `Bonjour${p ? ' ' + p : ''}. Je suis ${n}. Ta playlist est lancée et tes rappels sont en place.`,
+  libre: (n, p) => `Salut${p ? ' ' + p : ''} ! C’est ${n}, avec la personnalité que tu m’as donnée. On commence ?`,
+};
+const NOMS_GROUPES = { mot_appel: 'Réveil', personnalite: 'Style', voix: 'Voix', fond: 'Décor', pouvoirs: 'Pouvoirs' };
+const LIBELLES = { majordome: 'Majordome', sobre: 'Sobre', libre: 'La sienne', marbre: 'Marbre noir et or', ville: 'Ville de nuit' };
+
+/* ---------- Choix ---------- */
+const nom = () => $('#nom').value.trim() || 'Aurum';
+const valeurs = (g) => $$(`.option[data-groupe=${g}][aria-pressed=true]`).map((b) => b.dataset.v);
+const texte = (g) => $$(`.option[data-groupe=${g}][aria-pressed=true]`).map((b) => b.childNodes[b.childNodes.length - (b.querySelector('small') ? 2 : 1)].textContent.trim());
+function choix() {
+  const pouvoirs = valeurs('pouvoirs'), r = {
+    nom_assistant: nom(), prenom: $('#prenom').value.trim(), mot_appel: valeurs('mot_appel')[0] || 'jarvis',
+    personnalite: valeurs('personnalite')[0] || 'majordome', personnalite_texte: $('#perso-texte').value.trim(),
+    voix: valeurs('voix')[0] || 'majordome', fond: valeurs('fond')[0] || 'marbre',
+  };
+  for (const k of ['controle_pc', 'memoire', 'reveil', 'lire', 'progres', 'ia_locale']) r[k] = pouvoirs.includes(k);
+  if (r.personnalite === 'libre' && !r.personnalite_texte) r.personnalite = 'majordome';
+  return r;
+}
+function maj() {
+  const c = choix(), n = c.nom_assistant;
+  $$('.nom-choisi').forEach((x) => { x.textContent = n; });
+  $('#bloc-libre').hidden = valeurs('personnalite')[0] !== 'libre';
+  $('#phrase').textContent = '« ' + PHRASES[c.personnalite](n, c.prenom) + ' »';
+  const lignes = [['Réveil', `« Hey ${c.mot_appel.charAt(0).toUpperCase() + c.mot_appel.slice(1)} »`],
+    ['Style', c.personnalite === 'libre' ? c.personnalite_texte.slice(0, 60) + (c.personnalite_texte.length > 60 ? '…' : '') : LIBELLES[c.personnalite]],
+    ['Voix', texte('voix')[0]], ['Décor', texte('fond')[0]], ['Pouvoirs', texte('pouvoirs').join(', ') || 'aucun']];
+  $('#resume').replaceChildren(...lignes.map(([k, v]) => { const li = document.createElement('li'); li.innerHTML = '<b></b><span></span>'; li.children[0].textContent = k; li.children[1].textContent = v; return li; }));
+  $('#commande-choix').textContent = lignes.map(([k, v]) => `${k} : ${v}`).join(' · ');
+  try { localStorage.setItem('aurum-choix', JSON.stringify({ ...c, perso: valeurs('personnalite')[0], pouvoirs: valeurs('pouvoirs') })); } catch {}
+}
+$$('.option').forEach((b) => b.addEventListener('click', () => {
+  const g = b.dataset.groupe;
+  if (b.hasAttribute('data-multi')) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  else $$(`.option[data-groupe=${g}]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  if (g === 'personnalite' && b.dataset.v === 'libre') setTimeout(() => $('#perso-texte').focus(), 50);
+  maj(); Orbe.mode = 'ecoute'; ecouteFin();
+}));
+const MOTS = ['jarvis', 'alfred', 'victor', 'oscar', 'hugo', 'max'];
+function caler(n) { const m = n.toLowerCase(); if (MOTS.includes(m)) $$('.option[data-groupe=mot_appel]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === m))); }
+$('#nom').addEventListener('input', () => { caler(nom()); maj(); Orbe.mode = 'ecoute'; ecouteFin(); });
+$('#prenom').addEventListener('input', maj);
+$('#perso-texte').addEventListener('input', maj);
+$$('[data-nom]').forEach((b) => b.addEventListener('click', () => { $('#nom').value = b.dataset.nom; caler(b.dataset.nom); maj(); }));
+$$('[data-perso]').forEach((b) => b.addEventListener('click', () => { $('#perso-texte').value = b.dataset.perso; maj(); }));
+let minuteur; function ecouteFin() { clearTimeout(minuteur); minuteur = setTimeout(() => { if (Orbe.mode === 'ecoute') Orbe.mode = 'repos'; }, 1400); }
+
+/* ---------- L'écouter (voix du navigateur : un aperçu, sa vraie voix est celle choisie) ---------- */
+$('#ecouter').addEventListener('click', () => {
+  const t = PHRASES[choix().personnalite](nom(), choix().prenom);
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'fr-FR';
+    const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang) && /henri|paul|thomas|male|homme|remy/i.test(x.name)) || speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang));
+    if (v) u.voice = v;
+    u.rate = .98;
+    u.onstart = () => Orbe.parler(60000);
+    u.onend = u.onerror = () => { Orbe.mode = 'repos'; };
+    speechSynthesis.speak(u);
+  } else Orbe.parler(3200);
+});
+
+/* ---------- Étapes ---------- */
+let pas = 1;
+function allerPas(n) {
+  pas = Math.max(1, Math.min(4, n));
+  $$('.pas').forEach((p) => p.classList.toggle('active', +p.dataset.pas === pas));
+  $$('.points button').forEach((b) => { const k = +b.dataset.aller; b.classList.toggle('fait', k < pas); if (k === pas) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  $('#precedent').style.visibility = pas === 1 ? 'hidden' : 'visible';
+  $('#suivant span').textContent = pas === 4 ? 'Commander' : 'Suivant';
+}
+$$('.points button').forEach((b) => b.addEventListener('click', () => allerPas(+b.dataset.aller)));
+$('#precedent').addEventListener('click', () => allerPas(pas - 1));
+$('#suivant').addEventListener('click', () => {
+  if (pas < 4) { allerPas(pas + 1); if (petit()) $('#formulaire').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else montrer('commande');
+});
+
+/* ---------- Commande et téléchargement ---------- */
+function montrer(v) {
+  for (const id of ['config', 'commande', 'merci']) $('#' + id).hidden = id !== v;
+  scrollTo({ top: 0 });
+  if (v === 'config') Orbe.suivre($('#place-orbe'), { echelle: .42 });
+  if (v === 'commande') { Orbe.suivre(null); }
+  if (v === 'merci') { Orbe.suivre($('#place-merci'), { echelle: .4 }); Orbe.parler(2600); }
+  const t = { commande: '#t-commande', merci: '#t-merci' }[v]; if (t) $(t).focus({ preventScroll: true });
+}
+$('#commander').addEventListener('click', () => montrer('commande'));
+$('#retour-config').addEventListener('click', () => montrer('config'));
+$('#valider').addEventListener('click', () => montrer('merci'));
+$('#telecharger').addEventListener('click', async () => {
+  const b = $('#telecharger'), etat = $('#etat-zip'), c = choix();
+  b.disabled = true; etat.textContent = 'Préparation de ton assistant…';
+  try {
+    const zip = await JSZip.loadAsync(await (await fetch('Aurum-beta.zip')).arrayBuffer());
+    zip.file('Aurum/preconfig.json', JSON.stringify({ version: 1, cree: new Date().toISOString(), reglages: c }, null, 2));
+    const pouvoirs = Object.entries({ controle_pc: 'Contrôle du PC', memoire: 'Mémoire', reveil: 'Réveil à la voix', lire: 'Réponses à voix haute', progres: 'Evolution Center', ia_locale: 'Mode sans abonnement' }).filter(([k]) => c[k]).map(([, v]) => v);
+    zip.file('Aurum/Mes choix.txt', [`Ton assistant : ${c.nom_assistant}`, c.prenom ? `Il t'appelle : ${c.prenom}` : '', `Pour le réveiller : « Hey ${c.mot_appel} »`,
+      `Personnalité : ${c.personnalite === 'libre' ? c.personnalite_texte : LIBELLES[c.personnalite]}`, `Voix : ${texte('voix')[0]}`, `Décor : ${texte('fond')[0]}`,
+      `Pouvoirs : ${pouvoirs.join(', ') || 'aucun'}`, '', 'Ces choix sont appliqués au premier lancement. Tout se change ensuite dans ses réglages.'].filter((x) => x !== '').join('\r\n'));
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Aurum-${c.nom_assistant.normalize('NFD').replace(/[^A-Za-z0-9 _-]/g, '').trim().replace(/\s+/g, '-') || 'assistant'}.zip`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    etat.textContent = `Téléchargé : ${a.download}. Décompresse-le, puis double-clique sur Installer.cmd.`;
+  } catch (e) {
+    etat.innerHTML = 'Impossible de préparer ton assistant ici. <a href="Aurum-beta.zip" download>Télécharge la version standard</a> : tu feras tes choix au premier lancement.';
+  } finally { b.disabled = false; }
+});
+
+/* ---------- Reprise des choix précédents ---------- */
+try {
+  const s = JSON.parse(localStorage.getItem('aurum-choix') || 'null');
+  if (s) {
+    $('#nom').value = s.nom_assistant || 'Aurum'; $('#prenom').value = s.prenom || ''; $('#perso-texte').value = s.personnalite_texte || '';
+    const poser = (g, vs) => $$(`.option[data-groupe=${g}]`).forEach((x) => x.setAttribute('aria-pressed', String(vs.includes(x.dataset.v))));
+    poser('mot_appel', [s.mot_appel]); poser('personnalite', [s.perso || s.personnalite]); poser('voix', [s.voix]); poser('fond', [s.fond]); poser('pouvoirs', s.pouvoirs || []);
+  }
+} catch {}
+maj(); allerPas(1); montrer('config');
+}
+</script>
+</body>
+</html>

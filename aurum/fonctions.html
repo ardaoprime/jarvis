@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fonctions · Aurum</title>
+<meta name="description" content="Tout ce que fait Aurum : voix, contrôle du PC, recherche, documents, créations, rappels, mémoire, mode jeu.">
+<meta name="theme-color" content="#090807">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.carte{display:flex;flex-direction:column}.carte:hover{transform:translateY(-3px)}
+.exemple{margin-top:auto!important;padding-top:14px;color:var(--or-clair)!important;font:15px Marcellus,serif!important}
+.appel{margin-top:56px;padding:clamp(28px,5vw,48px);border-radius:24px;text-align:center;background:linear-gradient(160deg,rgba(48,34,15,.8),rgba(14,11,8,.9));border:1px solid var(--trait2)}
+.appel h2{font-size:clamp(28px,4vw,44px)}.appel .actions{justify-content:center;margin-top:24px}</style>
+</head>
+<body>
+<div class="bandeau">Version bêta gratuite · Commande de démonstration : aucun paiement réel</div>
+<header class="entete">
+  <div class="page">
+    <a class="logo" href="index.html" aria-label="Aurum, accueil"><i></i>AURUM</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Pages">
+      <a href="fonctions.html">Fonctions</a>
+      <a href="creer.html">Créer le mien</a>
+      <a href="installer.html">Installation</a>
+      <a href="questions.html">Questions</a>
+      <a class="btn btn-or" href="creer.html">Essayer gratuitement</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="page">
+<div class="tete-page"><p class="sur">Fonctions</p><h1>Tout ce qu’il<br><span class="or-texte">fait pour toi.</span></h1><p class="chapo">Un seul assistant pour parler, chercher, créer et piloter ton ordinateur. Chaque fonction se coupe dans ses réglages.</p></div>
+<div class="grille"><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Parle-lui</h3><p>« Hey… » et il t’écoute, même en jeu. Il lit ses réponses avec une voix naturelle, et tu le coupes en parlant.</p><p class="exemple">« Hey Max, quel temps demain ? »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Il pilote ton PC</h3><p>Ouvre et ferme les applis, clique, écrit, range tes fichiers, règle le son ou l’écran. Sans prendre ta souris.</p><p class="exemple">« Ouvre Discord et mets le son à 40. »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Il cherche pour toi</h3><p>Recherche sur le web, lit les pages en entier et te donne ses sources.</p><p class="exemple">« Compare ces deux casques. »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Il résume</h3><p>Une vidéo YouTube ou un article long, en cinq points clairs.</p><p class="exemple">« Résume cette vidéo. »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><h3>Il lit tes documents</h3><p>PDF, Word, Excel, PowerPoint, images : il les comprend et en tire l’essentiel.</p><p class="exemple">« Qu’est-ce qui change dans ce contrat ? »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div><h3>Il crée</h3><p>De vrais fichiers Word, Excel, PowerPoint et PDF, et même des images et des vidéos.</p><p class="exemple">« Fais-moi une présentation de 5 slides. »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><h3>Rappels et routines</h3><p>Minuteurs, rappels à l’heure, tâches programmées, révisions espacées pour tes cours.</p><p class="exemple">« Rappelle-moi le sport à 18 h. »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3zM10 21h4"/></svg></div><h3>Il se souvient</h3><p>Tes préférences, tes projets en cours, ce que tu lui confies. Tu lui fais oublier ce que tu veux.</p><p class="exemple">« Retiens que je suis végétarien. »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 3.9 4.8l-.6 3A2.5 2.5 0 0 1 17 18l-2-2H9l-2 2a2.5 2.5 0 0 1-4.3-1.2l-.6-3A4 4 0 0 1 6 9z"/><path d="M8 12v3M6.5 13.5h3M16 13h.01M18 14.5h.01"/></svg></div><h3>Mode jeu</h3><p>Vérifie ta connexion et ton PC avant une partie, ferme ce qui ralentit, puis se fait discret.</p><p class="exemple">« Mode gaming sur Valorant. »</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9M15 7h5v5"/></svg></div><h3>Il s’améliore</h3><p>Evolution Center mesure sa vitesse et ses erreurs, et garde seulement les améliorations qui marchent.</p><p class="exemple">Tableau de bord intégré</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Toujours là</h3><p>Si ton abonnement Claude arrive à sa limite, un modèle installé sur ton PC prend le relais (Ollama).</p><p class="exemple">Fonctionne sans Internet</p></article><article class="carte apparait"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Ton accord, toujours</h3><p>Il demande avant d’envoyer, de payer, de supprimer ou d’installer. Tes discussions restent sur ton PC.</p><p class="exemple">Contrôle du PC désactivable</p></article></div><div class="appel apparait"><h2>Envie de l’essayer ?</h2><p class="doux" style="margin:12px auto 0;max-width:520px">Crée le tien et télécharge-le déjà réglé. Gratuit pendant la bêta.</p><div class="actions"><a class="btn btn-or" href="creer.html">Créer le mien <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a class="btn btn-ligne" href="installer.html">Voir l’installation</a></div></div></div>
+</main>
+<footer class="pied">
+  <div class="page">
+    <div><span class="logo" style="font-size:17px"><i></i>AURUM</span><p style="margin:10px 0 0;max-width:420px">Version bêta. Fonctionne avec Claude Code d’Anthropic et ton propre compte Claude. Aurum n’est ni édité ni soutenu par Anthropic.</p></div>
+    <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+  </div>
+</footer>
+<script src="commun.js"></script>
+
+</body>
+</html>

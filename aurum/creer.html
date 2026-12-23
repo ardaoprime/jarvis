@@ -6,9 +6,6 @@
 <title>Crée le tien · Aurum</title>
 <meta name="description" content="Crée ton assistant Aurum : nom, voix, personnalité, pouvoirs. Téléchargé déjà réglé.">
 <meta name="theme-color" content="#090807">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 .tete-page.petite{padding:clamp(36px,6vh,64px) 0 clamp(22px,4vh,36px)}
@@ -94,6 +91,8 @@
 .ligne{display:flex;justify-content:space-between;gap:16px}
 .total{border-top:1px solid var(--trait);padding-top:14px;font-weight:600;color:var(--titre)}
 .demo{display:flex;gap:12px;margin:16px 0 24px;padding:14px 16px;border-radius:14px;background:rgba(217,169,78,.08);border:1px dashed rgba(217,169,78,.5);color:var(--or-clair);font-size:14px}
+.accepter{display:flex;gap:12px;align-items:flex-start;margin:0 0 20px;color:var(--doux);font-size:14px;line-height:1.5;cursor:pointer}
+.accepter input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:#d9a94e}
 .merci{text-align:center;padding-top:20px}
 .merci h1{font-size:clamp(36px,5.4vw,60px)}
 .merci-orbe{height:min(34vh,280px)}
@@ -216,7 +215,8 @@
     <div class="ligne total"><span>Total</span><span>0,00 €</span></div>
   </div>
   <div class="demo"><span aria-hidden="true">◆</span><span>Paiement de démonstration : aucune carte n’est demandée et rien n’est débité. Le vrai paiement arrivera avec la version finale.</span></div>
-  <div class="actions"><button class="btn btn-or" id="valider">Valider la commande (démo)</button><button class="btn btn-ligne" id="retour-config">Modifier</button></div>
+  <label class="accepter"><input type="checkbox" id="accepte"><span>J’ai lu et j’accepte les <a href="conditions.html" target="_blank">conditions d’utilisation</a> de la bêta, et je sais qu’Aurum fonctionne avec mon propre compte Claude, souscrit auprès d’Anthropic. Mes données sont traitées comme indiqué dans la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label>
+  <div class="actions"><button class="btn btn-or" id="valider" disabled>Valider la commande (démo, 0 €)</button><button class="btn btn-ligne" id="retour-config">Modifier</button></div>
 </section>
 
 <section id="merci" hidden aria-labelledby="t-merci" class="merci">
@@ -232,7 +232,10 @@
 <footer class="pied">
   <div class="page">
     <div><span class="logo" style="font-size:17px"><i></i>AURUM</span><p style="margin:10px 0 0;max-width:420px">Version bêta. Fonctionne avec Claude Code d’Anthropic et ton propre compte Claude. Aurum n’est ni édité ni soutenu par Anthropic.</p></div>
-    <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+    <div class="liens-pied">
+      <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+      <nav aria-label="Informations légales" class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="conditions.html">Conditions d’utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="licences.html">Licences</a></nav>
+    </div>
   </div>
 </footer>
 <script src="commun.js"></script>
@@ -339,7 +342,8 @@ function montrer(v) {
 }
 $('#commander').addEventListener('click', () => montrer('commande'));
 $('#retour-config').addEventListener('click', () => montrer('config'));
-$('#valider').addEventListener('click', () => montrer('merci'));
+$('#accepte').addEventListener('change', (e) => { $('#valider').disabled = !e.target.checked; });
+$('#valider').addEventListener('click', () => { if ($('#accepte').checked) montrer('merci'); });
 $('#telecharger').addEventListener('click', async () => {
   const b = $('#telecharger'), etat = $('#etat-zip'), c = choix();
   b.disabled = true; etat.textContent = 'Préparation de ton assistant…';

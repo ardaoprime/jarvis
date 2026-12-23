@@ -6,9 +6,6 @@
 <title>Fonctions · Aurum</title>
 <meta name="description" content="Tout ce que fait Aurum : voix, contrôle du PC, recherche, documents, créations, rappels, mémoire, mode jeu.">
 <meta name="theme-color" content="#090807">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .carte{display:flex;flex-direction:column}.carte:hover{transform:translateY(-3px)}
@@ -39,7 +36,10 @@
 <footer class="pied">
   <div class="page">
     <div><span class="logo" style="font-size:17px"><i></i>AURUM</span><p style="margin:10px 0 0;max-width:420px">Version bêta. Fonctionne avec Claude Code d’Anthropic et ton propre compte Claude. Aurum n’est ni édité ni soutenu par Anthropic.</p></div>
-    <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+    <div class="liens-pied">
+      <nav aria-label="Pied de page"><a href="index.html">Découvrir</a><a href="fonctions.html">Fonctions</a><a href="creer.html">Créer le mien</a><a href="installer.html">Installation</a><a href="questions.html">Questions</a></nav>
+      <nav aria-label="Informations légales" class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="conditions.html">Conditions d’utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="licences.html">Licences</a></nav>
+    </div>
   </div>
 </footer>
 <script src="commun.js"></script>

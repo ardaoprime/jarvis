@@ -1,3 +1,8 @@
+/* Polices hébergées sur le site (aucune requête vers Google) */
+@font-face{font-family:Marcellus;src:url(polices/marcellus-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(polices/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(polices/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(polices/inter-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{
   --fond:#090807;--verre:rgba(20,16,11,.72);--trait:rgba(217,169,78,.16);--trait2:rgba(217,169,78,.32);
   --or:#d9a94e;--or-clair:#f2d995;--or-sombre:#8a6224;--texte:#efe6d6;--titre:#f8eedb;--doux:#c9bda6;--pale:#9d927c;
@@ -81,3 +86,16 @@ a{color:var(--or-clair)}
 .apparait{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .apparait.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.apparait{opacity:1;transform:none}}
+.liens-pied{display:grid;gap:12px;justify-items:end}
+.pied .legal a{color:var(--pale);font-size:12.5px}
+@media (max-width:760px){.liens-pied{justify-items:start}}
+/* Pages légales */
+.texte-legal{max-width:800px}
+.texte-legal h2{font-size:clamp(22px,2.6vw,28px);margin:40px 0 12px}
+.texte-legal h3{font:600 16px Inter,sans-serif;color:var(--titre);margin:22px 0 6px}
+.texte-legal p,.texte-legal li{color:var(--doux)}
+.texte-legal ul{padding-left:20px}
+.texte-legal .maj{color:var(--pale);font-size:13.5px}
+.texte-legal table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.texte-legal th,.texte-legal td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--trait);color:var(--doux);vertical-align:top}
+.texte-legal th{color:var(--titre);font-weight:600}

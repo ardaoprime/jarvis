@@ -48,6 +48,34 @@
 .apercu.marbre{background:linear-gradient(125deg,#0b0a09 30%,#2a2420 33%,#0d0b0a 36%,#100e0c 60%,#3a2e1c 62%,#0c0b0a 64%),#0c0b0a}
 .apercu.ville{background:radial-gradient(circle at 20% 80%,#e8b05a 1px,transparent 2px) 0 0/12px 9px,linear-gradient(180deg,#0a1020,#142240 60%,#0b0e18)}
 .apercu.sobre{background:linear-gradient(180deg,#141210,#0a0908)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aide{margin:-8px 0 16px;color:var(--doux)}
+.traits{display:flex;flex-wrap:wrap;gap:8px}
+.trait{border:1px solid var(--trait2);background:rgba(8,7,5,.55);color:var(--doux);border-radius:999px;padding:9px 16px;font:500 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.trait:hover{color:var(--titre)}
+.trait[aria-pressed=true]{color:#1c1307;border-color:transparent;background:linear-gradient(180deg,#f2d995,#c99a45)}
+.decor-zone{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.decors{grid-template-columns:1fr}
+.fenetre{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--trait2);box-shadow:0 24px 60px -24px #000;background:#0a0908}
+.fenetre .barre{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:rgba(0,0,0,.55);font-size:11.5px;color:var(--pale)}
+.fenetre .barre i{width:9px;height:9px;border-radius:50%;background:#3a3329}.fenetre .barre span{margin-left:8px}
+.interieur{position:relative;height:250px;padding:16px;display:flex;flex-direction:column;gap:8px;background-size:cover;background-position:center;transition:background .5s}
+[data-fond=marbre] .interieur{background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35)),url(apercus/marbre.webp)}
+[data-fond=ville] .interieur{background-image:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.45)),url(apercus/ville.webp)}
+[data-fond=sobre] .interieur{background:radial-gradient(400px 220px at 50% 30%,#1a1612,#0a0908)}
+.mini-orbe{align-self:center;width:92px;height:92px;margin:0 0 6px;background:url(apercus/orbe.webp) center/contain no-repeat;filter:drop-shadow(0 0 14px rgba(217,169,78,.55));animation:souffle 4s ease-in-out infinite}
+[data-fond=ville] .mini-orbe{filter:hue-rotate(-10deg) saturate(1.1)}
+@keyframes souffle{50%{transform:scale(1.06)}}
+.fenetre .b{max-width:80%;padding:7px 11px;border-radius:12px;font-size:12px;line-height:1.4}
+.fenetre .moi{align-self:flex-end;background:rgba(217,169,78,.28);color:#fff4da}
+.fenetre .lui{align-self:flex-start;background:rgba(10,9,8,.7);color:#e9dfcc;border:1px solid rgba(217,169,78,.2)}
+[data-fond=ville] .moi{background:rgba(40,70,140,.85)}
+.saisie{margin-top:auto;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);color:var(--pale);font-size:11.5px}
+.fenetre figcaption{padding:8px 12px;font-size:12px;color:var(--pale);border-top:1px solid var(--trait)}
+.pouvoirs{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.inclus{display:flex;flex-wrap:wrap;gap:8px}
+.inclus span{padding:6px 12px;border-radius:999px;font-size:13px;color:var(--or-clair);background:rgba(217,169,78,.08);border:1px solid var(--trait)}
+.inclus span::before{content:"✓ ";color:var(--or)}
 .nav-pas{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
 .apercu-carte{position:sticky;top:96px;padding:26px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
   background:linear-gradient(160deg,rgba(48,34,15,.5),rgba(14,11,8,.85) 60%);border:1px solid var(--trait2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -78,6 +106,10 @@
   .points{gap:5px}.points button{font-size:10.5px;letter-spacing:.03em}
   .pas h2{font-size:25px}
   .nav-pas .btn{flex:1;padding:0 14px}
+  .deux,.decor-zone{grid-template-columns:1fr}
+  .fenetre{order:-1}
+  .interieur{height:210px}
+  .decors{grid-template-columns:repeat(3,1fr)}.decors .option{padding:12px 10px 12px 36px;font-size:13px}.decors .option::before{left:12px;top:14px}.decors .option small{display:none}
 }
 </style>
 </head>
@@ -104,56 +136,57 @@
   <div class="atelier">
     <form class="etapes-form" id="formulaire" onsubmit="return false">
       <div class="points" role="list">
-        <button type="button" role="listitem" data-aller="1">Nom</button><button type="button" role="listitem" data-aller="2">Style</button><button type="button" role="listitem" data-aller="3">Voix</button><button type="button" role="listitem" data-aller="4">Pouvoirs</button>
+        <button type="button" role="listitem" data-aller="1">Lui</button><button type="button" role="listitem" data-aller="2">Style</button><button type="button" role="listitem" data-aller="3">Décor</button><button type="button" role="listitem" data-aller="4">Pouvoirs</button>
       </div>
 
       <div class="pas" data-pas="1">
         <h2>Qui est-il ?</h2>
-        <label for="nom">Son nom</label>
-        <input class="champ" id="nom" value="Aurum" maxlength="24" autocomplete="off">
-        <div class="suggest"><button type="button" class="mini" data-nom="Alfred">Alfred</button><button type="button" class="mini" data-nom="Victor">Victor</button><button type="button" class="mini" data-nom="Oscar">Oscar</button><button type="button" class="mini" data-nom="Max">Max</button><button type="button" class="mini" data-nom="Hugo">Hugo</button></div>
-        <label for="prenom">Comment doit-il t’appeler ? <span class="petit">(facultatif)</span></label>
-        <input class="champ petit-champ" id="prenom" maxlength="40" autocomplete="given-name" placeholder="Ton prénom">
-        <p class="libelle">Pour le réveiller à la voix : « Hey… »</p>
+        <div class="deux">
+          <div><label for="nom">Son nom</label><input class="champ" id="nom" value="Aurum" maxlength="24" autocomplete="off"></div>
+          <div><label for="prenom">Il t’appelle <span class="petit">(facultatif)</span></label><input class="champ petit-champ" id="prenom" maxlength="40" autocomplete="given-name" placeholder="Ton prénom"></div>
+        </div>
+        <p class="libelle">Pour le réveiller : « Hey… »</p>
         <div class="options mots"><button type="button" class="option" data-groupe="mot_appel" data-v="jarvis" aria-pressed="false">Jarvis</button><button type="button" class="option" data-groupe="mot_appel" data-v="alfred" aria-pressed="true">Alfred</button><button type="button" class="option" data-groupe="mot_appel" data-v="victor" aria-pressed="false">Victor</button><button type="button" class="option" data-groupe="mot_appel" data-v="oscar" aria-pressed="false">Oscar</button><button type="button" class="option" data-groupe="mot_appel" data-v="hugo" aria-pressed="false">Hugo</button><button type="button" class="option" data-groupe="mot_appel" data-v="max" aria-pressed="false">Max</button></div>
-        <p class="petit">Ces mots sont ceux que la reconnaissance vocale comprend le mieux.</p>
+        <p class="libelle">Sa voix</p>
+        <div class="options voix"><button type="button" class="option" data-groupe="voix" data-v="majordome" aria-pressed="true">Rémy<small>Naturel, posé</small></button><button type="button" class="option" data-groupe="voix" data-v="henri" aria-pressed="false">Henri<small>Naturel, chaleureux</small></button><button type="button" class="option" data-groupe="voix" data-v="yves" aria-pressed="false">Yves<small>Grave et posé</small></button><button type="button" class="option" data-groupe="voix" data-v="gerard" aria-pressed="false">Gérard<small>Chaleureux, accent belge</small></button><button type="button" class="option" data-groupe="voix" data-v="antoine" aria-pressed="false">Antoine<small>Accent québécois</small></button><button type="button" class="option" data-groupe="voix" data-v="william" aria-pressed="false">William<small>Très grave, accent anglais</small></button><button type="button" class="option" data-groupe="voix" data-v="brian" aria-pressed="false">Brian<small>Accent américain</small></button></div>
       </div>
 
       <div class="pas" data-pas="2">
         <h2>Sa personnalité</h2>
-        <div class="options">
-          <button type="button" class="option" data-groupe="personnalite" data-v="majordome" aria-pressed="true">Majordome<small>Élégant, une pointe d’humour sec</small></button>
-          <button type="button" class="option" data-groupe="personnalite" data-v="sobre" aria-pressed="false">Sobre<small>Précis, sans humour</small></button>
-          <button type="button" class="option" data-groupe="personnalite" data-v="libre" aria-pressed="false">La mienne<small>Décris-la toi-même</small></button>
-        </div>
-        <div id="bloc-libre" hidden>
-          <label for="perso-texte">Décris sa personnalité</label>
-          <textarea class="champ zone" id="perso-texte" maxlength="1500" rows="4" placeholder="Ex. : un coach motivant et direct, qui me pousse à finir ce que je commence."></textarea>
-          <div class="suggest">
-            <button type="button" class="mini" data-perso="Un coach motivant et direct, qui m’encourage et me pousse à finir ce que je commence.">Coach</button>
-            <button type="button" class="mini" data-perso="Un ami décontracté et drôle, qui parle simplement, comme un pote.">Ami</button>
-            <button type="button" class="mini" data-perso="Un professeur patient, qui explique pas à pas avec des exemples.">Professeur</button>
-            <button type="button" class="mini" data-perso="Un capitaine de vaisseau spatial, calme et un peu théâtral, qui m’appelle « commandant ».">Capitaine</button>
-          </div>
-        </div>
+        <p class="aide">Crée-la : choisis des traits, décris-la avec tes mots, ou pars d’un exemple.</p>
+        <div class="traits"><button type="button" class="trait" aria-pressed="false">Élégant</button><button type="button" class="trait" aria-pressed="false">Drôle</button><button type="button" class="trait" aria-pressed="false">Sarcastique</button><button type="button" class="trait" aria-pressed="false">Direct</button><button type="button" class="trait" aria-pressed="false">Chaleureux</button><button type="button" class="trait" aria-pressed="false">Patient</button><button type="button" class="trait" aria-pressed="false">Motivant</button><button type="button" class="trait" aria-pressed="false">Calme</button><button type="button" class="trait" aria-pressed="false">Curieux</button><button type="button" class="trait" aria-pressed="false">Franc</button><button type="button" class="trait" aria-pressed="false">Poli</button><button type="button" class="trait" aria-pressed="false">Décontracté</button></div>
+        <label for="perso-texte" style="margin-top:22px">Avec tes mots</label>
+        <textarea class="champ zone" id="perso-texte" maxlength="1200" rows="4" placeholder="Ex. : il parle comme un majordome, me tutoie, me pousse à finir mes devoirs et adore les blagues sur les chats."></textarea>
+        <div class="suggest"><span class="petit" style="align-self:center">Exemples :</span><button type="button" class="mini" data-perso="Un majordome anglais élégant et posé, avec un humour pince-sans-rire. Il me vouvoie avec respect mais n’hésite pas à me taquiner.">Majordome</button><button type="button" class="mini" data-perso="Un coach motivant et direct, qui m’encourage et me pousse à finir ce que je commence.">Coach</button><button type="button" class="mini" data-perso="Un ami décontracté et drôle, qui parle simplement, comme un pote.">Ami</button><button type="button" class="mini" data-perso="Un professeur patient, qui explique pas à pas avec des exemples.">Prof</button><button type="button" class="mini" data-perso="Un capitaine de vaisseau spatial, calme et un peu théâtral, qui m’appelle « commandant ».">Capitaine</button></div>
       </div>
 
       <div class="pas" data-pas="3">
-        <h2>Sa voix et son décor</h2>
-        <p class="libelle">Sa voix</p>
-        <div class="options voix"><button type="button" class="option" data-groupe="voix" data-v="majordome" aria-pressed="true">Rémy<small>Naturel, posé</small></button><button type="button" class="option" data-groupe="voix" data-v="henri" aria-pressed="false">Henri<small>Naturel, chaleureux</small></button><button type="button" class="option" data-groupe="voix" data-v="yves" aria-pressed="false">Yves<small>Grave et posé</small></button><button type="button" class="option" data-groupe="voix" data-v="gerard" aria-pressed="false">Gérard<small>Chaleureux, accent belge</small></button><button type="button" class="option" data-groupe="voix" data-v="antoine" aria-pressed="false">Antoine<small>Accent québécois</small></button><button type="button" class="option" data-groupe="voix" data-v="william" aria-pressed="false">William<small>Très grave, accent anglais</small></button><button type="button" class="option" data-groupe="voix" data-v="brian" aria-pressed="false">Brian<small>Accent américain</small></button></div>
-        <p class="libelle">Le décor de sa fenêtre</p>
-        <div class="options decors">
-          <button type="button" class="option" data-groupe="fond" data-v="marbre" aria-pressed="true"><i class="apercu marbre"></i>Marbre noir et or</button>
-          <button type="button" class="option" data-groupe="fond" data-v="ville" aria-pressed="false"><i class="apercu ville"></i>Ville de nuit</button>
-          <button type="button" class="option" data-groupe="fond" data-v="sobre" aria-pressed="false"><i class="apercu sobre"></i>Sombre et uni</button>
+        <h2>Son décor</h2>
+        <div class="decor-zone">
+          <div class="options decors">
+            <button type="button" class="option" data-groupe="fond" data-v="marbre" aria-pressed="true">Marbre noir et or<small>Le classique</small></button>
+            <button type="button" class="option" data-groupe="fond" data-v="ville" aria-pressed="false">Ville de nuit<small>Lumières de la ville</small></button>
+            <button type="button" class="option" data-groupe="fond" data-v="sobre" aria-pressed="false">Sombre et uni<small>Le plus discret</small></button>
+          </div>
+          <figure class="fenetre" id="fenetre" data-fond="marbre" aria-label="Aperçu de sa fenêtre">
+            <div class="barre"><i></i><i></i><i></i><span class="nom-choisi">Aurum</span></div>
+            <div class="interieur">
+              <div class="mini-orbe"></div>
+              <div class="b moi">Quel temps demain ?</div>
+              <div class="b lui"><span class="nom-choisi">Aurum</span> : 14 °C et du soleil l’après-midi.</div>
+              <div class="saisie">Écris ou dis « Hey… »</div>
+            </div>
+            <figcaption>Aperçu de sa fenêtre</figcaption>
+          </figure>
         </div>
       </div>
 
       <div class="pas" data-pas="4">
         <h2>Ses pouvoirs</h2>
-        <div class="options"><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="controle_pc" aria-pressed="true">Contrôle du PC<small>Ouvrir, cliquer, ranger… avec ton accord</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="memoire" aria-pressed="true">Mémoire<small>Se souvenir de ce que tu lui confies</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="reveil" aria-pressed="true">Réveil à la voix<small>Répondre quand tu dis « Hey… »</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="lire" aria-pressed="true">Réponses à voix haute<small>Lire ses réponses</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="progres" aria-pressed="true">Evolution Center<small>Apprendre de vos échanges</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="ia_locale" aria-pressed="true">Mode sans abonnement<small>Un modèle local prend le relais (Ollama)</small></button></div>
-        <p class="petit">Tout se change ensuite dans ses réglages.</p>
+        <p class="aide">Tous sont activés. Décoche ceux dont tu ne veux pas.</p>
+        <div class="options pouvoirs"><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="controle_pc" aria-pressed="true">Agir sur le PC<small>Ouvrir, cliquer, ranger… avec ton accord</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="reveil" aria-pressed="true">Réveil à la voix<small>Répondre quand tu dis « Hey… »</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="reveil_jeu" aria-pressed="true">Aussi en jeu<small>Une question, une réponse, puis il se tait</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="lire" aria-pressed="true">Réponses à voix haute<small>Lire ses réponses avec sa voix</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="interrompre_voix" aria-pressed="true">Le couper en parlant<small>Parler pendant qu’il parle l’arrête</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="baisser" aria-pressed="true">Baisser la musique<small>Quand tu lui parles</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="boule" aria-pressed="true">Boule sur le bureau<small>Visible quand sa fenêtre est cachée</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="memoire" aria-pressed="true">Mémoire<small>Se souvenir de ce que tu lui confies</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="anticiper" aria-pressed="true">Habitudes<small>Te proposer tes demandes habituelles</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="progres" aria-pressed="true">Evolution Center<small>Apprendre de vos échanges</small></button><button type="button" class="option" data-multi data-groupe="pouvoirs" data-v="ia_locale" aria-pressed="true">Mode sans abonnement<small>Un modèle local prend le relais (Ollama)</small></button></div>
+        <p class="libelle">Toujours inclus</p>
+        <div class="inclus"><span>Recherche web</span><span>Lecture de documents</span><span>Résumé de vidéos</span><span>Word, Excel, PowerPoint, PDF</span><span>Images et vidéos</span><span>Rappels et routines</span><span>Mode jeu</span><span>Météo et calculs</span></div>
       </div>
 
       <div class="nav-pas">
@@ -209,11 +242,15 @@
 document.getElementById('toile')?.style.setProperty('z-index', '15'); // l'orbe passe devant la carte d'aperçu
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const petit = () => innerWidth <= 900;
-const PHRASES = {
-  majordome: (n, p) => `Bonsoir${p ? ' ' + p : ''}. Ici ${n}. Ta playlist est lancée, tes rappels sont en place. Personne n’a été blessé.`,
-  sobre: (n, p) => `Bonjour${p ? ' ' + p : ''}. Je suis ${n}. Ta playlist est lancée et tes rappels sont en place.`,
-  libre: (n, p) => `Salut${p ? ' ' + p : ''} ! C’est ${n}, avec la personnalité que tu m’as donnée. On commence ?`,
-};
+function phrase(n, p, traits) {
+  const t = traits.map((x) => x.toLowerCase()), qui = p ? ' ' + p : '';
+  if (t.includes('sarcastique') || t.includes('drôle')) return `Bonsoir${qui}. Ici ${n}. Ta playlist est lancée, tes rappels sont en place. Personne n’a été blessé.`;
+  if (t.includes('motivant')) return `Allez${qui}, c’est ${n} ! Ta playlist est lancée. On s’y met ?`;
+  if (t.includes('décontracté') || t.includes('chaleureux')) return `Salut${qui} ! C’est ${n}. Ta playlist tourne, tranquille.`;
+  if (t.includes('direct') || t.includes('franc')) return `${n}. Playlist lancée. Rappels en place.`;
+  return `Bonsoir${qui}. Ici ${n}. Ta playlist est lancée et tes rappels sont en place.`;
+}
+const traits = () => $$('.trait[aria-pressed=true]').map((b) => b.textContent);
 const NOMS_GROUPES = { mot_appel: 'Réveil', personnalite: 'Style', voix: 'Voix', fond: 'Décor', pouvoirs: 'Pouvoirs' };
 const LIBELLES = { majordome: 'Majordome', sobre: 'Sobre', libre: 'La sienne', marbre: 'Marbre noir et or', ville: 'Ville de nuit' };
 
@@ -224,30 +261,29 @@ const texte = (g) => $$(`.option[data-groupe=${g}][aria-pressed=true]`).map((b) 
 function choix() {
   const pouvoirs = valeurs('pouvoirs'), r = {
     nom_assistant: nom(), prenom: $('#prenom').value.trim(), mot_appel: valeurs('mot_appel')[0] || 'jarvis',
-    personnalite: valeurs('personnalite')[0] || 'majordome', personnalite_texte: $('#perso-texte').value.trim(),
+    personnalite: 'libre', personnalite_texte: [traits().length ? 'Caractère : ' + traits().join(', ').toLowerCase() + '.' : '', $('#perso-texte').value.trim()].filter(Boolean).join(' '),
     voix: valeurs('voix')[0] || 'majordome', fond: valeurs('fond')[0] || 'marbre',
   };
-  for (const k of ['controle_pc', 'memoire', 'reveil', 'lire', 'progres', 'ia_locale']) r[k] = pouvoirs.includes(k);
+  for (const k of ['controle_pc', 'reveil', 'reveil_jeu', 'lire', 'interrompre_voix', 'baisser', 'boule', 'memoire', 'anticiper', 'progres', 'ia_locale']) r[k] = pouvoirs.includes(k);
   if (r.personnalite === 'libre' && !r.personnalite_texte) r.personnalite = 'majordome';
   return r;
 }
 function maj() {
   const c = choix(), n = c.nom_assistant;
   $$('.nom-choisi').forEach((x) => { x.textContent = n; });
-  $('#bloc-libre').hidden = valeurs('personnalite')[0] !== 'libre';
-  $('#phrase').textContent = '« ' + PHRASES[c.personnalite](n, c.prenom) + ' »';
+  $('#fenetre').dataset.fond = c.fond;
+  $('#phrase').textContent = '« ' + phrase(n, c.prenom, traits()) + ' »';
   const lignes = [['Réveil', `« Hey ${c.mot_appel.charAt(0).toUpperCase() + c.mot_appel.slice(1)} »`],
-    ['Style', c.personnalite === 'libre' ? c.personnalite_texte.slice(0, 60) + (c.personnalite_texte.length > 60 ? '…' : '') : LIBELLES[c.personnalite]],
-    ['Voix', texte('voix')[0]], ['Décor', texte('fond')[0]], ['Pouvoirs', texte('pouvoirs').join(', ') || 'aucun']];
+    ['Caractère', c.personnalite === 'libre' ? c.personnalite_texte.replace(/^Caractère : /, '').slice(0, 70) + (c.personnalite_texte.length > 80 ? '…' : '') : 'Majordome (par défaut)'],
+    ['Voix', texte('voix')[0]], ['Décor', texte('fond')[0]], ['Pouvoirs', `${valeurs('pouvoirs').length} sur ${$$('.option[data-groupe=pouvoirs]').length}`]];
   $('#resume').replaceChildren(...lignes.map(([k, v]) => { const li = document.createElement('li'); li.innerHTML = '<b></b><span></span>'; li.children[0].textContent = k; li.children[1].textContent = v; return li; }));
   $('#commande-choix').textContent = lignes.map(([k, v]) => `${k} : ${v}`).join(' · ');
-  try { localStorage.setItem('aurum-choix', JSON.stringify({ ...c, perso: valeurs('personnalite')[0], pouvoirs: valeurs('pouvoirs') })); } catch {}
+  try { localStorage.setItem('aurum-choix2', JSON.stringify({ ...c, texte: $('#perso-texte').value, traits: traits(), pouvoirs: valeurs('pouvoirs') })); } catch {}
 }
 $$('.option').forEach((b) => b.addEventListener('click', () => {
   const g = b.dataset.groupe;
   if (b.hasAttribute('data-multi')) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
   else $$(`.option[data-groupe=${g}]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  if (g === 'personnalite' && b.dataset.v === 'libre') setTimeout(() => $('#perso-texte').focus(), 50);
   maj(); Orbe.mode = 'ecoute'; ecouteFin();
 }));
 const MOTS = ['jarvis', 'alfred', 'victor', 'oscar', 'hugo', 'max'];
@@ -256,12 +292,13 @@ $('#nom').addEventListener('input', () => { caler(nom()); maj(); Orbe.mode = 'ec
 $('#prenom').addEventListener('input', maj);
 $('#perso-texte').addEventListener('input', maj);
 $$('[data-nom]').forEach((b) => b.addEventListener('click', () => { $('#nom').value = b.dataset.nom; caler(b.dataset.nom); maj(); }));
-$$('[data-perso]').forEach((b) => b.addEventListener('click', () => { $('#perso-texte').value = b.dataset.perso; maj(); }));
+$$('[data-perso]').forEach((b) => b.addEventListener('click', () => { $('#perso-texte').value = b.dataset.perso; maj(); Orbe.mode = 'ecoute'; ecouteFin(); }));
+$$('.trait').forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); maj(); Orbe.mode = 'ecoute'; ecouteFin(); }));
 let minuteur; function ecouteFin() { clearTimeout(minuteur); minuteur = setTimeout(() => { if (Orbe.mode === 'ecoute') Orbe.mode = 'repos'; }, 1400); }
 
 /* ---------- L'écouter (voix du navigateur : un aperçu, sa vraie voix est celle choisie) ---------- */
 $('#ecouter').addEventListener('click', () => {
-  const t = PHRASES[choix().personnalite](nom(), choix().prenom);
+  const t = phrase(nom(), choix().prenom, traits());
   if ('speechSynthesis' in window) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(t);
@@ -325,11 +362,12 @@ $('#telecharger').addEventListener('click', async () => {
 
 /* ---------- Reprise des choix précédents ---------- */
 try {
-  const s = JSON.parse(localStorage.getItem('aurum-choix') || 'null');
+  const s = JSON.parse(localStorage.getItem('aurum-choix2') || 'null');
   if (s) {
-    $('#nom').value = s.nom_assistant || 'Aurum'; $('#prenom').value = s.prenom || ''; $('#perso-texte').value = s.personnalite_texte || '';
+    $('#nom').value = s.nom_assistant || 'Aurum'; $('#prenom').value = s.prenom || ''; $('#perso-texte').value = s.texte || '';
     const poser = (g, vs) => $$(`.option[data-groupe=${g}]`).forEach((x) => x.setAttribute('aria-pressed', String(vs.includes(x.dataset.v))));
-    poser('mot_appel', [s.mot_appel]); poser('personnalite', [s.perso || s.personnalite]); poser('voix', [s.voix]); poser('fond', [s.fond]); poser('pouvoirs', s.pouvoirs || []);
+    poser('mot_appel', [s.mot_appel]); poser('voix', [s.voix]); poser('fond', [s.fond]); poser('pouvoirs', s.pouvoirs || []);
+    $$('.trait').forEach((b) => b.setAttribute('aria-pressed', String((s.traits || []).includes(b.textContent))));
   }
 } catch {}
 maj(); allerPas(1); montrer('config');

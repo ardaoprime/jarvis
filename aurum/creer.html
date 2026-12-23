@@ -31,6 +31,9 @@
 .mini{border:1px solid var(--trait);background:rgba(8,7,5,.55);color:var(--doux);border-radius:999px;padding:7px 15px;font:500 13.5px Inter,sans-serif;cursor:pointer;transition:all .2s}
 .mini:hover{color:var(--or-clair);border-color:var(--trait2)}
 .options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.voix-case{position:relative}.voix-case .option{width:100%;padding-right:52px}
+.jouer{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--trait2);background:rgba(20,15,9,.8);color:var(--or-clair);cursor:pointer;font-size:12px}
+.jouer:hover,.jouer.lecture{background:linear-gradient(180deg,#f2d995,#c99a45);color:#1c1307}
 .options.mots{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 .option{position:relative;text-align:left;padding:15px 16px 15px 46px;border-radius:14px;border:1px solid var(--trait);background:rgba(8,7,5,.55);color:var(--texte);font:500 15px Inter,sans-serif;cursor:pointer;transition:border-color .25s,background .25s}
 .option small{display:block;margin-top:3px;color:var(--pale);font-size:12.5px;font-weight:400}
@@ -147,7 +150,7 @@
         <p class="libelle">Pour le réveiller : « Hey… »</p>
         <div class="options mots"><button type="button" class="option" data-groupe="mot_appel" data-v="jarvis" aria-pressed="false">Jarvis</button><button type="button" class="option" data-groupe="mot_appel" data-v="alfred" aria-pressed="true">Alfred</button><button type="button" class="option" data-groupe="mot_appel" data-v="victor" aria-pressed="false">Victor</button><button type="button" class="option" data-groupe="mot_appel" data-v="oscar" aria-pressed="false">Oscar</button><button type="button" class="option" data-groupe="mot_appel" data-v="hugo" aria-pressed="false">Hugo</button><button type="button" class="option" data-groupe="mot_appel" data-v="max" aria-pressed="false">Max</button></div>
         <p class="libelle">Sa voix</p>
-        <div class="options voix"><button type="button" class="option" data-groupe="voix" data-v="majordome" aria-pressed="true">Rémy<small>Naturel, posé</small></button><button type="button" class="option" data-groupe="voix" data-v="henri" aria-pressed="false">Henri<small>Naturel, chaleureux</small></button><button type="button" class="option" data-groupe="voix" data-v="yves" aria-pressed="false">Yves<small>Grave et posé</small></button><button type="button" class="option" data-groupe="voix" data-v="gerard" aria-pressed="false">Gérard<small>Chaleureux, accent belge</small></button><button type="button" class="option" data-groupe="voix" data-v="antoine" aria-pressed="false">Antoine<small>Accent québécois</small></button><button type="button" class="option" data-groupe="voix" data-v="william" aria-pressed="false">William<small>Très grave, accent anglais</small></button><button type="button" class="option" data-groupe="voix" data-v="brian" aria-pressed="false">Brian<small>Accent américain</small></button></div>
+        <div class="options voix"><div class="voix-case"><button type="button" class="option" data-groupe="voix" data-v="majordome" aria-pressed="true">Henri<small>Voix de France, naturelle</small></button><button type="button" class="jouer" data-jouer="majordome" aria-label="Écouter Henri">▶</button></div><div class="voix-case"><button type="button" class="option" data-groupe="voix" data-v="yves" aria-pressed="false">Yves<small>Grave et posé</small></button><button type="button" class="jouer" data-jouer="yves" aria-label="Écouter Yves">▶</button></div><div class="voix-case"><button type="button" class="option" data-groupe="voix" data-v="gerard" aria-pressed="false">Gérard<small>Accent belge</small></button><button type="button" class="jouer" data-jouer="gerard" aria-label="Écouter Gérard">▶</button></div><div class="voix-case"><button type="button" class="option" data-groupe="voix" data-v="antoine" aria-pressed="false">Antoine<small>Accent québécois</small></button><button type="button" class="jouer" data-jouer="antoine" aria-label="Écouter Antoine">▶</button></div><div class="voix-case"><button type="button" class="option" data-groupe="voix" data-v="brian" aria-pressed="false">Brian<small>Accent américain</small></button><button type="button" class="jouer" data-jouer="brian" aria-label="Écouter Brian">▶</button></div></div>
       </div>
 
       <div class="pas" data-pas="2">
@@ -199,7 +202,7 @@
       <p class="sur" style="text-align:center;margin:0">Ton assistant</p>
       <p class="nom-grand nom-choisi">Aurum</p>
       <p class="phrase" id="phrase"></p>
-      <button type="button" class="ecouter" id="ecouter">▶ L’écouter</button>
+      <button type="button" class="ecouter" id="ecouter">▶ Écouter sa voix</button>
       <ul class="resume" id="resume"></ul>
       <div class="prix"><strong>0 €</strong><span class="doux">pendant la bêta</span></div>
       <button type="button" class="btn btn-or large" id="commander">Commander <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
@@ -299,21 +302,21 @@ $$('[data-perso]').forEach((b) => b.addEventListener('click', () => { $('#perso-
 $$('.trait').forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); maj(); Orbe.mode = 'ecoute'; ecouteFin(); }));
 let minuteur; function ecouteFin() { clearTimeout(minuteur); minuteur = setTimeout(() => { if (Orbe.mode === 'ecoute') Orbe.mode = 'repos'; }, 1400); }
 
-/* ---------- L'écouter (voix du navigateur : un aperçu, sa vraie voix est celle choisie) ---------- */
-$('#ecouter').addEventListener('click', () => {
-  const t = phrase(nom(), choix().prenom, traits());
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t);
-    u.lang = 'fr-FR';
-    const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang) && /henri|paul|thomas|male|homme|remy/i.test(x.name)) || speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang));
-    if (v) u.voice = v;
-    u.rate = .98;
-    u.onstart = () => Orbe.parler(60000);
-    u.onend = u.onerror = () => { Orbe.mode = 'repos'; };
-    speechSynthesis.speak(u);
-  } else Orbe.parler(3200);
-});
+/* ---------- Écouter les voix : de vrais extraits de chaque voix ---------- */
+const lecteur = new Audio(); let boutonActif = null;
+function jouer(v, bouton) {
+  lecteur.pause(); boutonActif?.classList.remove('lecture');
+  if (boutonActif === bouton && !lecteur.ended && bouton) { boutonActif = null; Orbe.mode = 'repos'; return; }
+  boutonActif = bouton; bouton?.classList.add('lecture');
+  lecteur.src = 'voix/' + v + '.mp3'; lecteur.currentTime = 0;
+  lecteur.play().then(() => Orbe.parler(Math.max(1500, (lecteur.duration || 5) * 1000))).catch(() => {});
+}
+lecteur.addEventListener('ended', () => { boutonActif?.classList.remove('lecture'); boutonActif = null; Orbe.mode = 'repos'; });
+$$('[data-jouer]').forEach((b) => b.addEventListener('click', (e) => {
+  e.stopPropagation(); const v = b.dataset.jouer;
+  $$(`.option[data-groupe=voix]`).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v))); maj(); jouer(v, b);
+}));
+$('#ecouter').addEventListener('click', () => jouer(choix().voix, null));
 
 /* ---------- Étapes ---------- */
 let pas = 1;
